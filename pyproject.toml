@@ -1,0 +1,17 @@
+[project]
+name = "code-review"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.139.0",
+    "langgraph-checkpoint-postgres",
+    "litellm>=1.91.0",
+    "psycopg2>=2.9.12",
+    "redis[asyncio]>=8.0.1",
+    "uvicorn>=0.51.0",
+]
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
