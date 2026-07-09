@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 
 def check_if_need_comment(state: CRAgentState) -> str:
     """内部小路由：判断 summary 结束后，是否需要去发评论"""
+    state = CRAgentState
     if state.get("should_post_comment") and state.get("final_report"):
         return "post"
     return "end"
