@@ -5,10 +5,13 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "asyncpg>=0.31.0",
     "fastapi>=0.139.0",
     "langgraph-checkpoint-postgres",
     "litellm>=1.91.0",
+    "psycopg-pool>=3.3.1",
     "psycopg2>=2.9.12",
+    "psycopg[binary,pool]>=3.3.4",
     "redis[asyncio]>=8.0.1",
     "uvicorn>=0.51.0",
 ]

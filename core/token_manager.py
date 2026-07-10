@@ -2,7 +2,7 @@ import os
 import redis
 import logging
 from typing import List
-from core.config import settings
+from core.config import config
 logger = logging.getLogger(__name__)
 
 class TokenPoolManager:
@@ -12,14 +12,14 @@ class TokenPoolManager:
     """
     def __init__(self):
         # 1. 初始化 Redis 连接 (生产环境中 Redis URL 放在 .env 中). decode_responses=True 会自动将 Redis 返回的 byte 转为 str
-        self.redis_client = redis.from_url(settings.REDIS_URL, decode_responses=True)
+        self.redis_client = redis.from_url(config.REDIS_URL, decode_responses=True)
         
         # 2. 加载token
-        if settings.GIT_PROVIDER == "github":
-            self.tokens = [t.strip() for t in settings.GITHUB_TOKENS.split(",") if t.strip()]
+        if config.GIT_PROVIDER == "github":
+            self.tokens = [t.strip() for t in config.GITHUB_TOKENS.split(",") if t.strip()]
         
         else:
-            self.tokens = [t.strip() for t in settings.GITLAB_TOKEN.split(",") if t.strip()]
+            self.tokens = [t.strip() for t in config.GITLAB_TOKEN.split(",") if t.strip()]
         
         # 3. 定义 Redis 中用于计数的原子 Key
         self.counter_key = "agent:github_token_counter" #楼层的房门号

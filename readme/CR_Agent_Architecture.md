@@ -211,7 +211,7 @@ builder.add_edge("review_file", "summary")
 ```python
 class ReviewFileNodeWorker:
     def __init__(self, llm_service):
-        self.semaphore = asyncio.Semaphore(settings.MAX_CONCURRENCY)
+        self.semaphore = asyncio.Semaphore(config.MAX_CONCURRENCY)
 
     async def __call__(self, state):
         async with self.semaphore:   # 同时最多 N 个 LLM 请求

@@ -1,21 +1,17 @@
-# 也就是我们之前写的 ThreadedConnectionPool 和 PostgresSaver
+# PostgresSavers关系型数据库，通过支持并发连接的连接池来对全局状态黑板持久化
+import logging
+from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+from core.config import config
+from psycopg_pool import AsyncConnectionPool
 
-from psycopg2.pool import ThreadedConnectionPool
-from langgraph.checkpoint.postgres import PostgresSaver
-from core.config import settings
+logger = logging.getLogger(__name__)
 
-# 创建全局唯一的数据库连接池
-connection_pool = ThreadedConnectionPool(
-    minconn=5,           # 最小保持连接数
-    maxconn=20,          # 最大连接数（根据并发量调整）
-    # host="localhost",
-    # port=5432,
-    # database="agent_db", 
-    # user="user",
-    # password="password",
-    dsn=settings.DATABASE_URI #可以分开定义host port、database、user、pw
-)
-
-# 暴露给外部编译图时使用的持久化器
-def get_checkpointer():
-    return PostgresSaver(conn=connection_pool)
+async def get_async_checkpointer():
+    pool = AsyncConnectionPool(
+        conninfo=config.DATABASE_URI,
+        max_size=20
+    )
+    async with pool.connection() as conn:
+        saver = AsyncPostgresSaver(conn=conn)
+        await saver.setup()
+        return saver

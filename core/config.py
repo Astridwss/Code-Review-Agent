@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 # 启动时自动寻找项目根目录下的 .env 文件并加载到系统环境变量中
 load_dotenv() 
 
-class Settings:
+class Config:
     """
     全局配置中心单例
     全系统所有需要读取环境变量的地方，都统一从这里拿。
@@ -28,7 +28,7 @@ class Settings:
     REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
     
     # ================== 大模型支持并发数 配置 ==================
-    MAX_CONCURRENCY = os.getenv("MAX_CONCURRENCY", 5)
+    MAX_CONCURRENCY = int(os.getenv("MAX_CONCURRENCY", 5))
 
     # ================== LLM 配置 ==================
     TEXT_LLM_URL = os.getenv("TEXT_LLM_URL", "http://egw.jn.js.sgcc.com.cn/qwen3/32b/v1")
@@ -36,4 +36,4 @@ class Settings:
     TEXT_MODEL_NAME = os.getenv("TEXT_MODEL_NAME", "Qwen3-32B")
     
 # 实例化全局单例
-settings = Settings()
+config = Config()

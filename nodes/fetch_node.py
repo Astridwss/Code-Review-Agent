@@ -10,7 +10,7 @@ def fetch_diff_node(state: CRAgentState):
     
     try:
         # 解耦：具体的 API 调用细节被屏蔽在 service 层
-        raw_diff_list = get_mr_diff(mr_id, repo)  
+        raw_diff_list = get_mr_diff(repo, mr_id)  
         
         # 【架构重构】：将过滤的具体逻辑委托给 utils/filter_rules 模块
         clean_files = [
